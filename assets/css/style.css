@@ -1,0 +1,1133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #17211b;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==================================================
+   MAIN LAYOUT
+   Mengatur susunan sidebar dan konten utama.
+================================================== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================================================
+   SIDEBAR
+   Mengatur navigasi samping website.
+================================================== */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: #103b2b;
+  color: white;
+  padding: 28px 18px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 0 12px 30px;
+}
+
+.sidebar-brand h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.sidebar-brand h2 span {
+  color: #65d69a;
+}
+
+.menu-label {
+  color: #91ad9e;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  margin: 22px 12px 10px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  margin-bottom: 5px;
+  text-decoration: none;
+  color: #c8d9cf;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.menu-item span {
+  font-size: 17px;
+  width: 22px;
+  text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #1e563e;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 25px 12px 0;
+  color: #91ad9e;
+  font-size: 11px;
+}
+
+/* ==================================================
+   NAVBAR
+   Mengatur header bagian atas dashboard.
+================================================== */
+.navbar {
+  min-height: 85px;
+  background: white;
+  border-bottom: 1px solid #e8eee9;
+
+  padding: 15px 35px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left h3 {
+  font-size: 17px;
+}
+
+/* Deskripsi navbar */
+.navbar-left p {
+  color: #84919a;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Area kanan navbar */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Informasi profil admin */
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Lingkaran avatar admin */
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+
+  background: #eaf2ee;
+  color: #103b2b;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Nama admin */
+.admin-info strong {
+  display: block;
+  font-size: 12px;
+}
+
+/* Keterangan akun admin */
+.admin-info small {
+  display: block;
+  color: #84918a;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Tombol logout */
+.logout-btn {
+  background: #fef2f2;
+  color: #dc2626;
+
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+
+  transition: 0.2s;
+}
+
+/* Efek hover tombol logout */
+.logout-btn:hover {
+  background: #fee2e2;
+}
+
+/* ==================================================
+   5. PAGE CONTENT
+   Mengatur area isi setiap halaman.
+================================================== */
+/* Jarak konten dari tepi halaman */
+.content {
+  padding: 35px;
+}
+
+/* Heading atau judul halaman */
+.page-heading {
+  margin-bottom: 25px;
+}
+
+/* Ukuran judul halaman */
+.page-heading h1 {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+}
+
+/* Deskripsi di bawah judul halaman */
+.page-heading p {
+  color: #84918a;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+/* ==================================================
+   6. DASHBOARD STATISTICS
+   Mengatur kartu statistik pada dashboard.
+================================================== */
+/* Susunan grid kartu statistik */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+/* Tampilan kartu statistik */
+.stat-card {
+  background: white;
+  padding: 22px;
+
+  border: 1px solid #edf0ed;
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  transition: 0.24s;
+}
+
+/* Efek ketika kartu statistik diarahkan */
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Bentuk dasar ikon statistik */
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 11px;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+/* Warna ikon hijau */
+.stat-icon.green {
+  background: #eaf2ee;
+  color: #103b2b;
+}
+
+/* Warna ikon biru */
+.stat-icon.blue {
+  background: #eaf3ff;
+  color: #2563eb;
+}
+
+/* Warna ikon ungu */
+.stat-icon.purple {
+  background: #f3eaff;
+  color: #9333ea;
+}
+
+/* Warna ikon oranye */
+.stat-icon.orange {
+  background: #fff4e5;
+  color: #ea580c;
+}
+
+/* Keterangan statistik */
+.stat-card p {
+  color: #84919a;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+/* Angka statistik */
+.stat-card h2 {
+  font-size: 23px;
+}
+
+/* ==================================================
+   7. TABLE COMPONENT
+   Mengatur tampilan tabel pada seluruh halaman.
+   Digunakan untuk barang, kategori, transaksi,
+   stok menipis, dan aktivitas admin.
+================================================== */
+
+/* Kotak utama tabel */
+.table-card {
+  background: white;
+  border: 1px solid #edf0ed;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+/* Bagian judul tabel */
+.table-header {
+  padding: 23px;
+  border-bottom: 1px solid #edf0ed;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Judul tabel */
+.table-header h3 {
+  font-size: 16px;
+}
+
+/* Deskripsi tabel */
+.table-header p {
+  color: #84918a;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* Pembungkus tabel agar bisa digeser horizontal */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Pengaturan tabel standar */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+/* Warna latar kepala tabel */
+thead {
+  background: #f8faf9;
+}
+
+/* Pengaturan judul kolom */
+th {
+  color: #64736a;
+  font-size: 11px;
+  text-align: left;
+  padding: 15px 22px;
+}
+
+/* Pengaturan isi tabel */
+td {
+  padding: 16px 22px;
+  border-top: 1px solid #edf0ed;
+  font-size: 12px;
+}
+
+/* Efek hover baris tabel */
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Tampilan ketika tabel belum memiliki data */
+.empty-data {
+  text-align: center !important;
+  color: #94a3b8 !important;
+  padding: 35px !important;
+}
+
+/* ==================================================
+   8. STATUS BADGE
+   Mengatur label status stok dan transaksi.
+================================================== */
+
+/* Bentuk dasar label status */
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Status barang tersedia atau transaksi masuk */
+.status.available {
+  background: #eaf7ef;
+  color: #15803d;
+}
+
+/* Status stok menipis atau transaksi keluar */
+.status.low {
+  background: #fff4e5;
+  color: #c2410c;
+}
+
+/* ==================================================
+   9. CATEGORY PAGE
+   Mengatur tombol dan komponen halaman kategori.
+================================================== */
+
+/* Tombol tambah kategori */
+.add-btn {
+  display: inline-block;
+
+  background: #103b2b;
+  color: white;
+
+  padding: 11px 16px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  transition: 0.25s;
+}
+
+/* Efek hover tombol tambah */
+.add-btn:hover {
+  background: #1e563e;
+  transform: translateY(-2px);
+}
+
+/* Dasar tombol edit dan hapus */
+.edit-btn,
+.delete-btn {
+  display: inline-block;
+  border: none;
+
+  padding: 7px 11px;
+  border-radius: 6px;
+
+  font-size: 11px;
+  cursor: pointer;
+
+  transition: 0.2s;
+  font-family: inherit;
+}
+
+/* Tombol edit */
+.edit-btn {
+  background: #eaf3ff;
+  color: #2563eb;
+}
+
+/* Hover tombol edit */
+.edit-btn:hover {
+  background: #dbeafe;
+}
+
+/* Tombol hapus */
+.delete-btn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Hover tombol hapus */
+.delete-btn:hover {
+  background: #fee2e2;
+}
+
+/* Kondisi tombol hapus tidak aktif */
+.delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================================================
+   10. FORM COMPONENT
+   Mengatur form tambah dan edit barang/kategori.
+================================================== */
+
+/* Kotak utama form */
+.form-card {
+  background: white;
+  border: 1px solid #edf0ed;
+  border-radius: 13px;
+
+  padding: 25px;
+  max-width: 750px;
+}
+
+/* Header form */
+.form-header {
+  margin-bottom: 25px;
+}
+
+/* Judul form */
+.form-header h3 {
+  font-size: 17px;
+}
+
+/* Deskripsi form */
+.form-header p {
+  color: #84918a;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* Jarak setiap kelompok input */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Label input */
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+/* Input dan textarea */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: 0.2s;
+}
+
+/* Mengatur textarea agar bisa diubah tingginya */
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Efek ketika input sedang dipilih */
+.form-card input:focus,
+.form-group textarea:focus {
+  border-color: #103b2b;
+  box-shadow: 0 0 0 3px rgba(16, 59, 43, 0.08);
+}
+
+/* Area tombol form */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Dasar tombol batal dan simpan */
+.cancel-btn,
+.submit-btn {
+  padding: 11px 17px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Tombol batal */
+.cancel-btn {
+  background: #f1f5f2;
+  color: #475569;
+}
+
+/* Hover tombol batal */
+.cancel-btn:hover {
+  background: #e2e8e4;
+}
+
+/* Tombol simpan */
+.submit-btn {
+  background: #103b2b;
+  color: white;
+  border: none;
+}
+
+/* Hover tombol simpan */
+.submit-btn:hover {
+  background: #1e563e;
+  transform: translateY(-2px);
+}
+
+/* ==================================================
+   11. ALERT MESSAGE
+   Mengatur notifikasi berhasil dan gagal.
+================================================== */
+.alert-error {
+  padding: 12px 15px;
+
+  background: #fef2f2;
+  color: #dc2626;
+
+  border-radius: 8px;
+  font-size: 12px;
+
+  margin-bottom: 20px;
+}
+
+.alert-success {
+  padding: 13px 16px;
+
+  background: #eaf7ef;
+  color: #15803d;
+
+  border-radius: 8px;
+  font-size: 13px;
+
+  margin-bottom: 20px;
+}
+
+/* ==================================================
+   12. PRODUCTS PAGE
+   Mengatur komponen khusus halaman data barang.
+================================================== */
+.product-stat-card {
+  background: white;
+  border: 1px solid #e2e8e0;
+  border-radius: 13px;
+
+  padding: 22px 25px;
+  max-width: 320px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.product-stat-card span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.product-stat-card h2 {
+  color: #103b2b;
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.product-stat-card p {
+  color: #84918a;
+  font-size: 11px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.data-table th,
+.data-table td {
+  padding: 15px 16px;
+  text-align: left;
+  border-bottom: 1px solid #edf0ed;
+  font-size: 12px;
+}
+
+.data-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.data-table td {
+  color: #334155;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.stock-badge.available {
+  background: #eaf7ef;
+  color: #15803d;
+}
+
+.stock-badge.low {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+/* ==================================================
+  SEARCH DAN FILTER DATA BARANG
+  =================================================== */
+
+.search-filter-container {
+  background: #ffffff;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.search-filter-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-filter-form input,
+.search-filter-form select {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search-filter-form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-filter-form select {
+  min-width: 180px;
+  background: #ffffff;
+}
+
+.search-filter-form button,
+.search-filter-form a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .search-filter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter-form input,
+  .search-filter-form select {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   PAGINATION DATA BARANG
+   Mengatur tombol navigasi halaman
+========================================= */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 14px;
+
+  background: #ffffff;
+  color: #103b2b;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background: #eaf2ee;
+  border-color: #103b2b;
+}
+
+.pagination-btn.active {
+  background: #103b2b;
+  color: #ffffff;
+  border-color: #103b2b;
+}
+
+/* ==================================================
+  NOTIFIKASI STOK MENIPIS
+  =================================================== */
+.low-stock-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-left: 5px solid #ea580c;
+  border-radius: 12px;
+}
+
+.low-stock-notification-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: #ea580c;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.low-stock-notification-content strong {
+  color: #9a3412;
+}
+
+.low-stock-notification-content p {
+  margin-top: 5px;
+  color: #7c2d12;
+  font-size: 14px;
+}
+
+.stock-safe-notification {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid #16a34a;
+  border-radius: 12px;
+}
+
+.stock-safe-notification strong {
+  color: #166534;
+}
+
+.stock-safe-notification p {
+  margin-top: 5px;
+  color: #166534;
+  font-size: 14px;
+}
+
+/* ==================================================
+   RESPONSIVE TABLET
+   Mengatur tampilan ketika layar maksimal 1100px.
+================================================== */
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================================================
+   RESPONSIVE MOBILE
+   Mengatur tampilan ketika layar maksimal 768px.
+================================================== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 75px;
+    min-width: 75px;
+    padding: 25px 10px;
+  }
+
+  .sidebar-brand {
+    padding: 0 0 25px;
+    text-align: center;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 17px;
+  }
+
+  .sidebar-brand small,
+  .menu-label,
+  .menu-item:not(.active) {
+    font-size: 0;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 13px 5px;
+    font-size: 0;
+  }
+
+  .menu-item span {
+    font-size: 19px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .navbar {
+    padding: 15px;
+  }
+
+  .navbar-left p {
+    display: none;
+  }
+
+  .admin-info {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .content {
+    padding: 22px 15px;
+  }
+
+  .product-stat-card {
+    max-width: 100%;
+  }
+
+  .table-card {
+    overflow: hidden;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  .data-table {
+    min-width: 850px;
+  }
+
+  .table-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE SMALL MOBILE
+   Mengatur tampilan HP dengan layar maksimal 480px.
+================================================== */
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .page-heading h1 {
+    font-size: 21px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .logout-btn {
+    padding: 9px 11px;
+  }
+
+  .table-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* ========================================
+   DASHBOARD - GRAFIK
+   Mengatur tampilan seluruh kartu grafik
+======================================== */
+
+.chart-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  margin-top: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Header grafik */
+.dashboard-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Judul grafik */
+.dashboard-card-header h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+/* Deskripsi grafik */
+.dashboard-card-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Area grafik */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin-top: 20px;
+}
+
+/* Grafik kategori */
+.category-chart-container {
+  height: 320px;
+  max-width: 100%;
+}
+
+/* Responsif tablet dan HP */
+@media (max-width: 768px) {
+  .chart-card {
+    padding: 18px;
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+
+  .category-chart-container {
+    height: 280px;
+  }
+
+  .dashboard-card-header h3 {
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   GRAFIK KATEGORI DASHBOARD
+   Mengatur ukuran dan tampilan grafik kategori
+======================================== */
+
+.category-chart-container {
+  height: 320px;
+  max-width: 100%;
+}
+
+/* Tampilan grafik pada layar HP */
+@media (max-width: 768px) {
+  .category-chart-container {
+    height: 280px;
+  }
+}
+
+/* ========================================
+   DASHBOARD - SPACING
+   Mengatur jarak antarbagian dashboard
+======================================== */
+
+.content > .table-card {
+  margin-top: 24px;
+}
+
+.content > .page-heading {
+  margin-bottom: 24px;
+}
+
+.content > .stats-grid {
+  margin-bottom: 24px;
+}
+
+/* Statistik tambahan */
+.table-card .stats-grid {
+  margin-top: 20px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .content > .table-card {
+    margin-top: 18px;
+  }
+
+  .content > .page-heading {
+    margin-bottom: 18px;
+  }
+}

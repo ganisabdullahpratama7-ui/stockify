@@ -1,0 +1,22 @@
+
+# File konfigurasi lokal
+/config/koneksi.php
+
+# Folder dependency Composer
+/vendor/
+
+# File environment
+.env
+.env.*
+
+# File sementara dan log
+*.log
+*.tmp
+
+# File backup
+*.bak
+*.old
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
